@@ -1,0 +1,123 @@
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
+public class empleados {
+
+    private static Object TipoDeEmpleado;
+
+    public static void main(String[] args) {
+
+        // --- a) Inicialización de Departamentos ---
+        Departamento departamento1 = new Departamento("Recursos Humanos");
+        Departamento departamento2 = new Departamento("Contabilidad");
+        Departamento departamento3 = new Departamento("Ventas");
+        Departamento departamento4 = new Departamento("Tecnología");
+
+        // --- b) Creación de la Lista de Empleados (más de 10) ---
+        List<Empleado> empleados = new ArrayList<>();
+
+        // Los datos de los empleados están basados en el fragmento de tu imagen
+        empleados.add(new Empleado("Ana", "Gomez", 2, TipoDeEmpleado.EVENTUAL, LocalDate.of(2021, 2, 10), departamento2));
+        empleados.add(new Empleado("Juan", "Perez", 1, TipoDeEmpleado.BASE, LocalDate.of(2019, 3, 25), departamento3));
+        empleados.add(new Empleado("Laura", "Lopez", 3, TipoDeEmpleado.EVENTUAL, LocalDate.of(2023, 4, 5), departamento1));
+        empleados.add(new Empleado("Carlos", "García", 5, TipoDeEmpleado.BASE, LocalDate.of(2018, 5, 20), departamento2));
+        empleados.add(new Empleado("Marisa", "Rodríguez", 6, TipoDeEmpleado.EVENTUAL, LocalDate.of(2020, 7, 30), departamento3));
+        empleados.add(new Empleado("Jose", "Hernández", 7, TipoDeEmpleado.BASE, LocalDate.of(2021, 7, 10), departamento3));
+        empleados.add(new Empleado("Lucas", "Hernández", 8, TipoDeEmpleado.EVENTUAL, LocalDate.of(2022, 9, 15), departamento2));
+        empleados.add(new Empleado("Pedro", "Jimenez", 9, TipoDeEmpleado.BASE, LocalDate.of(2019, 12, 25), departamento3));
+        empleados.add(new Empleado("Raúl", "Ruiz", 10, TipoDeEmpleado.EVENTUAL, LocalDate.of(2018, 10, 5), departamento1));
+        
+        // Empleados adicionales para superar los 10
+        empleados.add(new Empleado("Elena", "Sanz", 11, TipoDeEmpleado.BASE, LocalDate.of(2023, 1, 1), departamento4));
+        empleados.add(new Empleado("Javier", "Vidal", 12, TipoDeEmpleado.BASE, LocalDate.of(2020, 11, 22), departamento4));
+        empleados.add(new Empleado("Marta", "Gomez", 13, TipoDeEmpleado.EVENTUAL, LocalDate.of(2024, 6, 1), departamento1));
+        
+        System.out.println("==================================================================================");
+        System.out.println("PROGRAMA DE GESTIÓN DE EMPLEADOS");
+        System.out.println("Total de empleados cargados: " + empleados.size());
+        System.out.println("==================================================================================");
+
+
+        // --- c) Lógica de Filtrado (Implementación) ---
+
+        // ======================================================================
+        // EJEMPLO DE FILTRADO POR NÚMERO DE EMPLEADO (e.g., el 9)
+        // ======================================================================
+        System.out.println("\n--- FILTRO 1: Por Número de Empleado (9) ---");
+        int numeroBusqueda = 9;
+        List<Empleado> resultado1 = filtrarPorNumero(empleados, numeroBusqueda);
+        imprimirResultados(resultado1);
+        
+        // ======================================================================
+        // EJEMPLO DE FILTRADO POR TIPO DE EMPLEADO (e.g., BASE)
+        // ======================================================================
+        System.out.println("\n--- FILTRO 2: Por Tipo de Empleado (BASE) ---");
+        TipoDeEmpleado tipoBusqueda = TipoDeEmpleado.BASE;
+        List<Empleado> resultado2 = filtrarPorTipo(empleados, tipoBusqueda);
+        imprimirResultados(resultado2);
+        
+        // ======================================================================
+        // EJEMPLO DE FILTRADO POR PRIMERAS DEL NOMBRE O APELLIDO (e.g., "Gom")
+        // ======================================================================
+        System.out.println("\n--- FILTRO 3: Por Subcadena en Nombre o Apellido ('Gom') ---");
+        String textoBusqueda = "Gom";
+        List<Empleado> resultado3 = filtrarPorNombreOApellido(empleados, textoBusqueda);
+        imprimirResultados(resultado3);
+        
+        // ======================================================================
+        // EJEMPLO DE FILTRADO POR FECHA DE INGRESO (e.g., antes del 2020)
+        // ======================================================================
+        System.out.println("\n--- FILTRO 4: Por Fecha de Ingreso (Antes del 2020) ---");
+        LocalDate fechaLimite = LocalDate.of(2020, 1, 1);
+        List<Empleado> resultado4 = filtrarPorFecha(empleados, fechaLimite);
+        imprimirResultados(resultado4);
+
+    }
+
+    // --- MÉTODOS DE FILTRADO ---
+
+    public static List<Empleado> filtrarPorNumero(List<Empleado> empleados, int numero) {
+        return empleados.stream()
+            .filter(e -> e.getNumeroEmpleado() == numero)
+            .collect(Collectors.toList());
+    }
+
+    public static List<Empleado> filtrarPorTipo(List<Empleado> empleados, TipoDeEmpleado tipo) {
+        return empleados.stream()
+            .filter(e -> e.getTipo() == tipo)
+            .collect(Collectors.toList());
+    }
+
+    public static List<Empleado> filtrarPorNombreOApellido(List<Empleado> empleados, String subcadena) {
+        String subcadenaLower = subcadena.toLowerCase();
+        return empleados.stream()
+            .filter(e -> e.getNombre().toLowerCase().contains(subcadenaLower) ||
+                         e.getApellido().toLowerCase().contains(subcadenaLower))
+            .collect(Collectors.toList());
+    }
+
+    // Filtra por empleados cuya fecha de ingreso es ANTES de la fecha límite
+    public static List<Empleado> filtrarPorFecha(List<Empleado> empleados, LocalDate fechaLimite) {
+        return empleados.stream()
+            .filter(e -> e.getFechaIngreso().isBefore(fechaLimite))
+            .collect(Collectors.toList());
+    }
+
+    // --- MÉTODO AUXILIAR PARA IMPRIMIR RESULTADOS ---
+
+    public static void imprimirResultados(List<Empleado> resultados) {
+        if (resultados.isEmpty()) {
+            System.out.println("    -> No se encontraron empleados.");
+            return;
+        }
+        
+        System.out.println("    | Nro | Nombre Completo   | Tipo       | Ingreso    | Departamento |");
+        System.out.println("    |-----|-------------------|------------|------------|--------------|");
+        resultados.forEach(e -> System.out.println("    " + e.toString()));
+        System.out.println("    |-----|-------------------|------------|------------|--------------|");
+        System.out.println("    -> Total encontrados: " + resultados.size());
+    }
+}
